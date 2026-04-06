@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Доход Ямаля</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #004d98, #a50044);
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+.money {
+    font-size: 42px;
+    color: #ffd700;
+    margin-top: 20px;
+}
+
+.counter {
+    font-size: 24px;
+    margin-top: 10px;
+}
+
+.countdown {
+    font-size: 22px;
+    margin-top: 20px;
+}
+
+.stats {
+    margin-top: 30px;
+}
+
+.stat {
+    font-size: 28px;
+    margin: 10px;
+}
+
+button {
+    margin: 5px;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #ffd700;
+}
+
+.rain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.bill {
+    position: absolute;
+    color: #ffd700;
+    font-size: 22px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    from { transform: translateY(-100px); }
+    to { transform: translateY(100vh); }
+}
+</style>
+</head>
+<body>
+
+<h1>🔵🔴 Доход Ламина Ямаля до 2031 🔴🔵</h1>
+
+<div class="money" id="money">0 €</div>
+<div class="counter" id="time">0 секунд</div>
+<div class="countdown" id="countdown">Загрузка...</div>
+
+<!-- статистика -->
+<div class="stats">
+    <div class="stat">
+        ⚽ Голы: <span id="goals">0</span><br>
+        <button onclick="addGoal()">+ Гол</button>
+    </div>
+
+    <div class="stat">
+        🎯 Голевые действия: <span id="assists">0</span><br>
+        <button onclick="addAssist()">+ Действие</button>
+    </div>
+</div>
+
+<div class="rain" id="rain"></div>
+
+<audio id="moneySound" src="https://www.soundjay.com/misc/sounds/coins-04.mp3"></audio>
+
+<script>
+// зарплата
+const yearlySalary = 40000000;
+const perSecond = yearlySalary / (365 * 24 * 60 * 60);
+
+let total = 0;
+let seconds = 0;
+
+function update() {
+    total += perSecond;
+    seconds++;
+
+    document.getElementById("money").innerText = total.toFixed(2) + " €";
+    document.getElementById("time").innerText = seconds + " секунд прошло";
+}
+
+setInterval(update, 1000);
+
+// обратный отсчёт
+const endDate = new Date("2031-07-01T00:00:00");
+
+function updateCountdown() {
+    const now = new Date();
+    const diff = endDate - now;
+
+    if (diff <= 0) {
+        document.getElementById("countdown").innerText = "Контракт завершён";
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("countdown").innerText =
+        `⏳ До конца контракта: ${days}д ${hours}ч ${minutes}м ${seconds}с`;
+}
+
+setInterval(updateCountdown, 1000);
+
+// статистика вручную
+let goals = 0;
+let assists = 0;
+
+function addGoal() {
+    goals++;
+    document.getElementById("goals").innerText = goals;
+}
+
+function addAssist() {
+    assists++;
+    document.getElementById("assists").innerText = assists;
+}
+
+// дождь денег + звук
+function createBill() {
+    const bill = document.createElement("div");
+    bill.classList.add("bill");
+    bill.innerText = "€";
+
+    bill.style.left = Math.random() * 100 + "vw";
+    bill.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    document.getElementById("rain").appendChild(bill);
+
+    const sound = document.getElementById("moneySound");
+    sound.currentTime = 0;
+    sound.play();
+
+    setTimeout(() => bill.remove(), 5000);
+}
+
+setInterval(createBill, 300);
+</script>
+
+</body>
+</html>
